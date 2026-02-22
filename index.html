@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #ff4e50, #fc913a, #f9d423, #e55d87);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    font-size: 60px;
+    margin-top: 40px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.5s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: white;
+    color: #ff4e50;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e50;
+    color: white;
+    transform: scale(1.1);
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #ff4e50;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 10;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    from { transform: translate(-50%, -50%) scale(0); }
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Mahizha 🎂</h1>
+
+<button onclick="showPopup()">Click For Surprise 💖</button>
+
+<div class="gallery">
+    <!-- Replace these image names with her photos -->
+    <img src="3.jpeg" alt="Memory 1">
+    <img src="2.jpeg" alt="Memory 2">
+    <img src="1.jpeg" alt="Memory 3">
+    <img src="4.jpeg" alt="Memory 4">
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<div class="popup" id="popup">
+    <h2>You Are The Best Thing In My Life Mentallllll❤️</h2>
+    <p>Thank you for being my best friend, my support , stress buster and my happiness.  
+    May your life be filled with love, success, and endless smiles! 💕</p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+function showPopup() {
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("overlay").style.display = "none";
+}
+
+// Simple confetti effect
+setInterval(() => {
+    const confetti = document.createElement("div");
+    confetti.style.position = "fixed";
+    confetti.style.width = "10px";
+    confetti.style.height = "10px";
+    confetti.style.backgroundColor =
+        "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.top = "-10px";
+    confetti.style.opacity = Math.random();
+    confetti.style.zIndex = "1";
+    confetti.style.borderRadius = "50%";
+    document.body.appendChild(confetti);
+
+    let fall = setInterval(() => {
+        confetti.style.top = parseInt(confetti.style.top) + 5 + "px";
+        if (parseInt(confetti.style.top) > window.innerHeight) {
+            clearInterval(fall);
+            confetti.remove();
+        }
+    }, 20);
+}, 300);
+</script>
+
+</body>
+</html>
